@@ -2,21 +2,27 @@ import { useState } from "react";
 
 const Header = ({ text }) => <h2>{text}</h2>;
 const Button = ({ text, onClick }) => <button onClick={onClick}>{text}</button>;
-const Display = ({ text, value }) => (
-  <p>
-    {text} {value}
-  </p>
+const StatisticLine = ({ text, value }) => (
+  <tr>
+    <td>{text}</td> 
+    <td> {value}</td>
+  </tr>
 );
 const Statistics = (props) => {
-  return props.count === 0 ? <p>No feedback given</p> : (
-    <>
-      <Display text="good" value={props.good} />
-      <Display text="neutral" value={props.neutral} />
-      <Display text="bad" value={props.bad} />
-      <Display text="all" value={props.count} />
-      <Display text="average" value={props.avg} />
-      <Display text="positive" value={props.positive + "%"} />
-    </>
+  return props.count === 0 ? (
+    <p>No feedback given</p>
+  ) : (
+    <table>
+      <tbody>
+        
+        <StatisticLine text="good" value={props.good} />
+        <StatisticLine text="neutral" value={props.neutral} />
+        <StatisticLine text="bad" value={props.bad} />
+        <StatisticLine text="all" value={props.count} />
+        <StatisticLine text="average" value={props.average} />
+        <StatisticLine text="positive" value={props.positive + "%"} />
+      </tbody>
+    </table>
   );
 };
 const App = () => {
